@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ejjwepcyl5j2"]
+
+[ext_resource type="Script" uid="uid://dhyp8qvcvpybg" path="res://scenes/game/game.gd" id="1_sul5r"]
+
+[sub_resource type="Theme" id="Theme_60wg0"]
+Label/font_sizes/font_size = 35
+
+[node name="Game" type="Node2D" unique_id=2045628080]
+script = ExtResource("1_sul5r")
+
+[node name="UI" type="Control" parent="." unique_id=559029133]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 506.065
+offset_right = 506.065
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1342345680]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/HBoxContainer" unique_id=1720027599]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/CenterContainer" unique_id=147275764]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="UI/HBoxContainer/CenterContainer/VBoxContainer" unique_id=1162599816]
+layout_mode = 2
+theme = SubResource("Theme_60wg0")
+theme_override_font_sizes/normal_font_size = 75
+bbcode_enabled = true
+text = "[wave amp=50 freq=2]Brew[/wave]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HBoxContainer/CenterContainer/VBoxContainer" unique_id=917511872]
+custom_minimum_size = Vector2(0, 318.955)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HBoxContainer/CenterContainer/VBoxContainer" unique_id=1169627410]
+layout_mode = 2
+alignment = 1
+
+[node name="playButton" type="Button" parent="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1258036179]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="MarginContainer2" type="MarginContainer" parent="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1451219412]
+custom_minimum_size = Vector2(93.44, 1.89)
+layout_mode = 2
+
+[node name="quitButton" type="Button" parent="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1826689377]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]
