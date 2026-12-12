@@ -9,7 +9,7 @@ on:
       - main
 
 env:
-  GODOT_VERSION: 4.8
+  GODOT_VERSION: 4.7.2
   # EXPORT_NAME: brew
   PROJECT_PATH: brew
 
@@ -20,7 +20,7 @@ jobs:
     name: Web Export
     runs-on: ubuntu-22.04
     container:
-      image: barichello/godot-ci:latest
+      image: barichello/godot-ci:4.7.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
