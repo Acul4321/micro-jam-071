@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="brew"
+config/name="klaus-moving-kafe"
 run/main_scene="uid://ejjwepcyl5j2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

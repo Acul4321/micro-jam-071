@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cdbk5kbungyge"
+path="res://.godot/imported/Silent Night - Back of the Room.wav-4cfdf6d07f95b574b5a942fb58f98f7c.sample"
+
+[deps]
+
+source_file="res://assets/music/Silent Night - Back of the Room.wav"
+dest_files=["res://.godot/imported/Silent Night - Back of the Room.wav-4cfdf6d07f95b574b5a942fb58f98f7c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

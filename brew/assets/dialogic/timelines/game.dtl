@@ -1,2 +1,16 @@
+# opening scene leading to mystery door
+[background arg="res://assets/art/door_close.JPG" fade="0.0" transition="Simple Fade"]
 audio "res://assets/sfx/rain_ambience.wav" [volume="-20.0"]
-Barista: test
+[wait time="2.0"]
+audio "res://assets/sfx/steps.wav"
+[wait time="3.0"]
+[background arg="res://assets/art/door_open.JPG" fade="0.0"]
+audio "res://assets/sfx/creaky_door_open.wav"
+join Customer center
+Barista: I wonder where this leads to
+# inside cafe
+[background arg="res://assets/art/cafe_interior.JPG" fade="0.0"]
+join Barista left [animation="Slide From Left" length="0.1" mirrored="true"]
+join Customer right [animation="Slide From Left" length="0.6"]
+Barista: Hello Welcome In
+Customer: Thanks broski
