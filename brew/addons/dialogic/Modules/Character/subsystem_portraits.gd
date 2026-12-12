@@ -23,8 +23,8 @@ var default_portrait_scene: PackedScene = load(get_script().resource_path.get_ba
 ####################################################################################################
 
 func _clear_state(_clear_flag := DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
-	for character_node in character_nodes.values():
-		_remove_character(character_node)
+	for character_identifier in portraits.keys():
+		remove_character(DialogicResourceUtil.get_character_resource(character_identifier))
 	portraits.clear()
 	character_nodes.clear()
 
@@ -35,25 +35,23 @@ func _load_state(_load_flag := LoadFlags.FULL_LOAD) -> void:
 	portraits = {}
 	var portrait_states: Dictionary = get_extra_state().get("portrait_state", {})
 	for character_identifier in portraits_info:
-		if not portraits_info.get("joined", true):
-			continue
 		var character_info: Dictionary = portraits_info[character_identifier]
 		var character: DialogicCharacter = DialogicResourceUtil.get_character_resource(character_identifier)
 		if character:
 			var container := dialogic.PortraitContainers.load_position_container(character.get_character_name())
 			await add_character(character, container, character_info.portrait, character_info.position_id)
+			change_character_mirror(character, character_info.get('custom_mirror', false))
+			change_character_z_index(character, character_info.get('z_index', 0))
 			character_nodes[character.get_identifier()].get_child(-1)._load_state(portrait_states.get(character.get_identifier(), {}))
 		else:
 			push_error('[Dialogic] Failed to load character "' + str(character_identifier) + '".')
 
 	# Load Speaker Portrait
 	var speaker: Variant = dialogic.Text.speaker_identifier
-	var speaker_char: DialogicCharacter = DialogicResourceUtil.get_character_resource(speaker)
 	if speaker:
 		# TODO ??
 		dialogic.Text.speaker_identifier = ""
-		change_speaker(speaker_char, portraits_info.get(speaker_char.get_identifier(), {}).get("portrait", ""))
-
+		change_speaker(DialogicResourceUtil.get_character_resource(speaker))
 	dialogic.Text.speaker_identifier = speaker
 
 
@@ -100,8 +98,8 @@ func _create_character_node(character:DialogicCharacter, container:DialogicNode_
 	if container == null:
 		return null
 	var character_node := Node2D.new()
-	character_node.name = character.get_character_name().validate_node_name()
-	character_node.set_meta("character", character)
+	character_node.name = character.get_character_name()
+	character_node.set_meta('character', character)
 	container.add_child(character_node)
 	return character_node
 
@@ -142,7 +140,6 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 				info["same_scene"] = true
 
 	if portrait_node == null:
-		if previous_portrait: previous_portrait.name = "Previous_Portrait"
 		if ResourceLoader.exists(scene_path):
 			ResourceLoader.load_threaded_request(scene_path)
 
@@ -162,7 +159,6 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 
 		if not portrait_node:
 			portrait_node = default_portrait_scene.instantiate()
-			portrait_node.name = portrait.validate_node_name()
 
 		portrait_node.set_meta('scene', scene_path)
 
@@ -183,6 +179,8 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 		if not portrait_node.is_inside_tree():
 			character_node.add_child(portrait_node)
 
+		_update_portrait_transform(portrait_node)
+
 		## Handle Cross-Animating
 		if previous_portrait and previous_portrait != portrait_node:
 			if not fade_animation.is_empty() and fade_length > 0:
@@ -195,9 +193,16 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 	return info
 
 
-## Changes the mirroring of the given character.
-func _change_portrait_mirror(character_node: Node2D, mirrored := false) -> void:
-	dialogic.PortraitContainers.update_container(character_node.get_parent(), "mir="+str(mirrored), 0)
+## Changes the mirroring of the given portrait.
+## Unless @force is false, this will take into consideration the character mirror,
+## portrait mirror and portrait position mirror settings.
+func _change_portrait_mirror(character_node: Node2D, mirrored := false, force := false) -> void:
+	var latest_portrait := character_node.get_child(-1) if character_node.get_child_count() > 0 else null
+
+	if latest_portrait and latest_portrait.has_method("_set_mirror"):
+		var character: DialogicCharacter = character_node.get_meta('character')
+		var current_portrait_info := character.get_portrait_info(character_node.get_meta('portrait'))
+		latest_portrait._set_mirror(force or (mirrored != character.mirror != character_node.get_parent().mirrored != current_portrait_info.get('mirror', false)))
 
 
 func _change_portrait_extradata(character_node: Node2D, extra_data := "") -> void:
@@ -213,6 +218,44 @@ func _change_portrait_extradata(character_node: Node2D, extra_data := "") -> voi
 	else:
 		push_warning("[Dialogic] No portrait found for character node: " + character_node.name)
 
+func _update_character_transform(character_node:Node, time := 0.0) -> void:
+	for child in character_node.get_children():
+		_update_portrait_transform(child, time)
+
+
+func _update_portrait_transform(portrait_node: Node, time:float = 0.0) -> void:
+	var character_node: Node = portrait_node.get_parent()
+
+	var character: DialogicCharacter = character_node.get_meta('character')
+	var portrait_info: Dictionary = character.portraits.get(portrait_node.get_meta('portrait'), {})
+
+	# ignore the character scale on custom portraits that have 'ignore_char_scale' set to true
+	var apply_character_scale: bool = not portrait_info.get('ignore_char_scale', false)
+
+	var transform: Rect2 = character_node.get_parent().get_local_portrait_transform(
+		portrait_node._get_covered_rect(),
+		(character.scale * portrait_info.get('scale', 1))*int(apply_character_scale)+portrait_info.get('scale', 1)*int(!apply_character_scale))
+
+	var tween: Tween
+
+	if character_node.has_meta('move_tween'):
+		if character_node.get_meta('move_tween').is_running():
+			time = character_node.get_meta('move_time')-character_node.get_meta('move_tween').get_total_elapsed_time()
+			tween = character_node.get_meta('move_tween')
+			tween.stop()
+	if time == 0:
+		character_node.position = transform.position
+		portrait_node.position = character.offset + portrait_info.get('offset', Vector2())
+		portrait_node.scale = transform.size
+	else:
+		if not tween:
+			tween = character_node.create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+			character_node.set_meta('move_tween', tween)
+			character_node.set_meta('move_time', time)
+		tween.tween_method(DialogicUtil.multitween.bind(character_node, "position", "base"), character_node.position, transform.position, time)
+		tween.tween_property(portrait_node, 'position',character.offset + portrait_info.get('offset', Vector2()), time)
+		tween.tween_property(portrait_node, 'scale', transform.size, time)
+
 
 ## Animates the node with the given animation.
 ## Is used both on the character node (most animations) and the portrait nodes (cross-fade animations)
@@ -224,7 +267,6 @@ func _animate_node(node: Node, animation_path: String, length: float, repeats :=
 	var anim_node := Node.new()
 	anim_node.set_script(anim_script)
 	anim_node = (anim_node as DialogicAnimation)
-	anim_node.name = node.name +"_"+animation_path.get_file().trim_suffix(".gd").validate_node_name()
 	anim_node.node = node
 	anim_node.base_position = node.position
 	anim_node.base_scale = node.scale
@@ -248,14 +290,28 @@ func _animate_node(node: Node, animation_path: String, length: float, repeats :=
 
 ## Moves the given portrait to the given container.
 func _move_character(character_node: Node2D, transform:="", time := 0.0, easing:= Tween.EASE_IN_OUT, trans:= Tween.TRANS_SINE) -> void:
+	var tween := character_node.create_tween().set_ease(easing).set_trans(trans).set_parallel()
+	if time == 0:
+		tween.kill()
+		tween = null
 	var container: DialogicNode_PortraitContainer = character_node.get_parent()
-	dialogic.PortraitContainers.update_container(container, transform, time, easing, trans)#, false)
+	dialogic.PortraitContainers.move_container(container, transform, tween, time)
+
+	for portrait_node in character_node.get_children():
+		_update_portrait_transform(portrait_node, time)
 
 
-## Changes the given characters z_index.
+## Changes the given portraits z_index.
 func _change_portrait_z_index(character_node: Node, z_index:int, update_zindex:= true) -> void:
 	if update_zindex:
-		dialogic.PortraitContainers.update_container(character_node.get_parent(), "z="+str(z_index), 0)
+		character_node.get_parent().set_meta('z_index', z_index)
+
+		var sorted_children := character_node.get_parent().get_parent().get_children()
+		sorted_children.sort_custom(z_sort_portrait_containers)
+		var idx := 0
+		for con in sorted_children:
+			con.get_parent().move_child(con, idx)
+			idx += 1
 
 
 ## Checks if [para, character] has joined the scene, if so, returns its
@@ -274,23 +330,17 @@ func get_character_portrait(character: DialogicCharacter) -> DialogicPortrait:
 	return null
 
 
+func z_sort_portrait_containers(con1: DialogicNode_PortraitContainer, con2: DialogicNode_PortraitContainer) -> bool:
+	if con1.get_meta('z_index', 0) < con2.get_meta('z_index', 0):
+		return true
+
+	return false
+
+
 ## Private method to remove a [param portrait_node].
 func _remove_portrait(portrait_node: Node) -> void:
 	portrait_node.get_parent().remove_child(portrait_node)
 	portrait_node.queue_free()
-
-
-
-## Removes the given characters portrait.
-## Only works with joined characters.
-func _remove_character(character_node:Node) -> void:
-	if is_instance_valid(character_node) and character_node is Node:
-		character_left.emit({'character': character_node.get_meta("character")})
-		var container := character_node.get_parent()
-		container.get_parent().remove_child(container)
-		container.queue_free()
-		character_node.queue_free()
-
 
 
 ## Gets the default animation length for joining characters
@@ -370,7 +420,7 @@ func join_character(character:DialogicCharacter, portrait:String,  position_id:S
 	if character_node == null:
 		return null
 
-	portraits[character.get_identifier()] = {"portrait":portrait, "position_id":position_id, "joined":true}
+	portraits[character.get_identifier()] = {'portrait':portrait, 'position_id':position_id, 'custom_mirror':mirrored}
 	character_nodes[character.get_identifier()] = character_node
 
 	_change_portrait_mirror(character_node, mirrored)
@@ -398,7 +448,7 @@ func join_character(character:DialogicCharacter, portrait:String,  position_id:S
 	return character_node
 
 
-func add_character(character: DialogicCharacter, container: DialogicNode_PortraitContainer, portrait: String, transform: String) -> Node:
+func add_character(character: DialogicCharacter, container: DialogicNode_PortraitContainer, portrait: String, position_id: String) -> Node:
 	if is_character_joined(character):
 		printerr('[DialogicError] Cannot add an already joined character. If this is intended, call _create_character_node manually.')
 		return null
@@ -409,19 +459,19 @@ func add_character(character: DialogicCharacter, container: DialogicNode_Portrai
 		return null
 
 	if not character:
-		printerr('[DialogicError] Cannot call add_character() with null character.')
+		printerr('[DialogicError] Cannot call add_portrait() with null character.')
 		return null
 
 	var character_node := _create_character_node(character, container)
 
 	if character_node == null:
-		printerr('[Dialogic] Failed to join character to position ', transform, ". Could not find position container.")
+		printerr('[Dialogic] Failed to join character to position ', position_id, ". Could not find position container.")
 		return null
 
-	portraits[character.get_identifier()] = {"portrait": portrait, "position_id": transform, "joined":true}
+	portraits[character.get_identifier()] = {'portrait': portrait, 'position_id': position_id}
 	character_nodes[character.get_identifier()] = character_node
 
-	_move_character(character_node, transform)
+	_move_character(character_node, position_id)
 	await _change_portrait(character_node, portrait)
 
 	return character_node
@@ -445,20 +495,25 @@ func change_character_portrait(character: DialogicCharacter, portrait: String, f
 
 	var info := await _change_portrait(character_nodes[character.get_identifier()], portrait, fade_animation, fade_length)
 	portraits[character.get_identifier()].portrait = info.portrait
+	_change_portrait_mirror(
+			character_nodes[character.get_identifier()],
+			portraits[character.get_identifier()].get('custom_mirror', false)
+			)
 	character_portrait_changed.emit(info)
 
 
 ## Changes the mirror of the given character. Only works with joined characters
-func change_character_mirror(character:DialogicCharacter, mirrored:= false) -> void:
-	if not is_character_joined(character):
+func change_character_mirror(character:DialogicCharacter, mirrored:= false, force:= false) -> void:
+	if !is_character_joined(character):
 		return
 
-	_change_portrait_mirror(character_nodes[character.get_identifier()], mirrored)
+	_change_portrait_mirror(character_nodes[character.get_identifier()], mirrored, force)
+	portraits[character.get_identifier()]['custom_mirror'] = mirrored
 
 
 ## Changes the z_index of a character. Only works with joined characters
 func change_character_z_index(character:DialogicCharacter, z_index:int, update_zindex:= true) -> void:
-	if not is_character_joined(character):
+	if !is_character_joined(character):
 		return
 
 	_change_portrait_z_index(character_nodes[character.get_identifier()], z_index, update_zindex)
@@ -505,13 +560,6 @@ func leave_character(character: DialogicCharacter, animation_name:= "", animatio
 	if not is_character_joined(character):
 		return
 
-	var character_node := get_character_node(character)
-
-	# We do this BEFORE the animation actually finishes
-	# because it's possible the character joines again while leaving.
-	portraits.erase(character.get_identifier())
-	character_nodes.erase(character.get_identifier())
-
 	if animation_name.is_empty():
 		animation_name = ProjectSettings.get_setting('dialogic/animations/leave_default', "Fade Out Down")
 		animation_length = _get_leave_default_length()
@@ -520,17 +568,19 @@ func leave_character(character: DialogicCharacter, animation_name:= "", animatio
 	animation_name = DialogicPortraitAnimationUtil.guess_animation(animation_name, DialogicPortraitAnimationUtil.AnimationType.OUT)
 
 	if not animation_name.is_empty():
+		var character_node := get_character_node(character)
+
 		var animation := _animate_node(character_node, animation_name, animation_length, 1, true)
 		if animation_length > 0:
 			if animation_wait:
 				dialogic.current_state = DialogicGameHandler.States.ANIMATING
 				await animation.finished
 				dialogic.current_state = DialogicGameHandler.States.IDLE
-				_remove_character(character_node)
+				remove_character(character)
 			else:
-				animation.finished.connect(_remove_character.bind(character_node))
+				animation.finished.connect(func(): remove_character(character))
 		else:
-			_remove_character(character_node)
+			remove_character(character)
 
 
 ## Removes all joined characters with a given animation or the default animation.
@@ -548,10 +598,27 @@ func get_character_node(character: DialogicCharacter) -> Node:
 	return null
 
 
+## Removes the given characters portrait.
+## Only works with joined characters.
+func remove_character(character: DialogicCharacter) -> void:
+	var character_node := get_character_node(character)
+
+	if is_instance_valid(character_node) and character_node is Node:
+		var container := character_node.get_parent()
+		container.get_parent().remove_child(container)
+		container.queue_free()
+		character_node.queue_free()
+		character_left.emit({'character': character})
+
+	portraits.erase(character.get_identifier())
+	character_nodes.erase(character.get_identifier())
+
+
 ## Returns true if the given character is currently joined.
 func is_character_joined(character: DialogicCharacter) -> bool:
-	if character == null or not character.get_identifier() in portraits or portraits[character.get_identifier()].get("joined", true) == false:
+	if character == null or not character.get_identifier() in portraits:
 		return false
+
 	return true
 
 
@@ -560,8 +627,6 @@ func get_joined_characters() -> Array[DialogicCharacter]:
 	var chars: Array[DialogicCharacter] = []
 
 	for char_identifier: String in portraits.keys():
-		if portraits[char_identifier].get("joined", true):
-			continue
 		chars.append(DialogicResourceUtil.get_character_resource(char_identifier))
 
 	return chars
@@ -573,10 +638,10 @@ func get_joined_characters() -> Array[DialogicCharacter]:
 func get_character_info(character:DialogicCharacter) -> Dictionary:
 	if is_character_joined(character):
 		var info: Dictionary = portraits[character.get_identifier()]
-		info["joined"] = true
+		info['joined'] = true
 		return info
 	else:
-		return {"joined":false}
+		return {'joined':false}
 
 #endregion
 
@@ -597,12 +662,10 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 				if leave_animation and leave_animation_length:
 					var animate_out := _animate_node(character_node, leave_animation, leave_animation_length, 1, true)
 					await animate_out.finished
-					if is_instance_valid(character_node):
-						character_node.queue_free()
+					character_node.queue_free()
 				else:
 					character_node.get_parent().remove_child(character_node)
-					if is_instance_valid(character_node):
-						character_node.queue_free()
+					character_node.queue_free()
 			else:
 				just_joined = false
 
@@ -611,11 +674,11 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 
 		if just_joined:
 			_create_character_node(speaker, container)
+
 		elif portrait.is_empty():
 			continue
-
 		if portrait.is_empty():
-			if speaker.get_identifier() in portraits:
+			if is_character_joined(speaker):
 				portrait = portraits[speaker.get_identifier()].get("portrait", "")
 		if portrait.is_empty():
 			portrait = speaker.default_portrait
@@ -629,10 +692,6 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 
 		if container.portrait_prefix + portrait in speaker.portraits:
 			portrait = container.portrait_prefix + portrait
-
-		if not is_character_joined(speaker):
-			portraits[speaker.get_identifier()] = {"joined":false}
-		portraits[speaker.get_identifier()]["portrait"] = portrait
 
 		await _change_portrait(character_node, portrait, fade_animation, fade_length)
 
@@ -659,6 +718,8 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 
 			if join_animation and join_animation_length:
 				await _animate_node(character_node, join_animation, join_animation_length).finished
+
+		_change_portrait_mirror(character_node)
 
 	var prev_speaker: DialogicCharacter = dialogic.Text.get_current_speaker()
 	if speaker != prev_speaker:

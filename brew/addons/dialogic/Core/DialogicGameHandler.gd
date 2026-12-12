@@ -8,16 +8,6 @@ extends Node
 ## - Provides access to all the subsystems.[br]
 ## - Has methods to start/end timelines.[br]
 
-const TimelineFormatLoader = preload("res://addons/dialogic/Resources/TimelineResourceLoader.gd")
-const CharacterFormatLoader = preload("res://addons/dialogic/Resources/CharacterResourceLoader.gd")
-
-
-func _init() -> void:
-	# Dialogic's .dtl and .dch files are text-based custom resources. Register
-	# their loaders before the main scene or Dialogic resource directories load.
-	ResourceLoader.add_resource_format_loader(TimelineFormatLoader.new())
-	ResourceLoader.add_resource_format_loader(CharacterFormatLoader.new())
-
 
 ## States indicating different phases of dialog.
 enum States {
@@ -194,9 +184,6 @@ func _ready() -> void:
 	dialog_ending_timeline = DialogicTimeline.new()
 	dialog_ending_timeline.from_text("[clear]")
 
-	if OS.is_debug_build():
-		instantiate_debug_overlay()
-
 
 #region TIMELINE & EVENT HANDLING
 ################################################################################
@@ -254,11 +241,6 @@ func start_timeline(timeline:Variant, label_or_idx:Variant = "") -> void:
 	for event in current_timeline_events:
 		event.dialogic = self
 	current_event_idx = -1
-
-	## Up visit count
-	if has_subsystem("VAR"):
-		var visit_count: int = VAR.get_special_variable("$TIMELINE", current_timeline.get_identifier(), "visited", 0)
-		VAR.set_special_variable("$TIMELINE", current_timeline.get_identifier(), "visited", visit_count+1)
 
 	if typeof(label_or_idx) in [TYPE_STRING, TYPE_STRING_NAME]:
 		if label_or_idx:
@@ -379,10 +361,9 @@ func clear(clear_flags := ClearFlags.FULL_CLEAR) -> void:
 	current_state = States.IDLE
 
 	# Resetting variables
-	var previous_timeline := current_timeline
+	if current_timeline:
+		await current_timeline.clean()
 	current_timeline = null
-	if previous_timeline:
-		await previous_timeline.clean()
 
 
 ## Cleanup after previous event (if any).
@@ -425,7 +406,7 @@ func get_full_state() -> DialogicSaveState:
 ## Will automatically start a timeline and add a layout if a timeline was running when
 ## the dictionary was retrieved with [method get_full_state].
 func load_full_state(state:DialogicSaveState) -> void:
-	await clear()
+	clear()
 
 	if state == null:
 		printerr("[Dialogic] Attempted to load state, but given state was [null].")
@@ -461,7 +442,7 @@ func load_full_state(state:DialogicSaveState) -> void:
 #endregion
 
 
-#region SUB-SYSTEMS
+#region SUB-SYTSEMS
 ################################################################################
 
 func _collect_subsystems() -> void:
@@ -524,10 +505,5 @@ func print_debug_moment() -> void:
 			"line":current_timeline.get_text_line_from_index(current_event_idx+1)
 		}))
 	print("\n")
-
-
-func instantiate_debug_overlay() -> void:
-	var overlay: Node = load("res://addons/dialogic/Editor/TimelineEditor/dialogic_debug_overlay.tscn").instantiate()
-	get_parent().add_child.call_deferred(overlay)
 
 #endregion
