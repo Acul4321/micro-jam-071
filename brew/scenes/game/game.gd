@@ -4,8 +4,6 @@ const fade_duration : float = 1.0
 @onready var ui: Control = %UI
 
 func _on_play_button_pressed() -> void:
-	# start game
-	print("game start")
 	#fade out UI
 	var tween := create_tween()
 	tween.tween_property(ui, "modulate:a", 0.0, fade_duration)
