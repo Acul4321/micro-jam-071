@@ -8,6 +8,16 @@ extends Node
 ## - Provides access to all the subsystems.[br]
 ## - Has methods to start/end timelines.[br]
 
+const TimelineFormatLoader = preload("res://addons/dialogic/Resources/TimelineResourceLoader.gd")
+const CharacterFormatLoader = preload("res://addons/dialogic/Resources/CharacterResourceLoader.gd")
+
+
+func _init() -> void:
+	# Dialogic's .dtl and .dch files are text-based custom resources. Register
+	# their loaders before the main scene or Dialogic resource directories load.
+	ResourceLoader.add_resource_format_loader(TimelineFormatLoader.new())
+	ResourceLoader.add_resource_format_loader(CharacterFormatLoader.new())
+
 
 ## States indicating different phases of dialog.
 enum States {
