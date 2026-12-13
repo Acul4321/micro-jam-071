@@ -4,6 +4,13 @@ const fade_duration : float = 1.0
 const GAME_TIMELINE := "game"
 @onready var ui: Control = %UI
 
+@onready var bg_opening: Sprite2D = %bgOpening
+@onready var bg_interior: Sprite2D = %bgInterior
+
+func _ready() -> void:
+	Dialogic.signal_event.connect(_on_dialogic_signal_event)
+	change_scene(bg_opening)
+
 func _on_play_button_pressed() -> void:
 	# check for dialogic : DEBUGGING
 	if not Dialogic.timeline_exists(GAME_TIMELINE):
@@ -21,3 +28,23 @@ func _on_play_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+func _on_dialogic_signal_event(argument: Variant) -> void:
+	if not argument is Dictionary:
+		return
+
+	match argument.get("scene", ""):
+		"bg_opening":
+			change_scene(bg_opening)
+		"bg_interior":
+			change_scene(bg_interior)
+		_:
+			push_warning("Unknown scene in Dialogic signal: %s" % argument.get("scene", ""))
+	
+func change_scene(scene):
+	if scene == %bgOpening:
+		bg_opening.visible = true
+		bg_interior.visible = false
+	else:
+		bg_opening.visible = false
+		bg_interior.visible = true

@@ -39,7 +39,9 @@ variables={
 "$TIMELINE": {
 "visited": 0
 },
-"@CHARACTER": {}
+"@CHARACTER": {},
+"coffee_down": 0,
+"coffee_up": 0
 }
 glossary/default_case_sensitive=true
 text/letter_speed=0.01
@@ -55,8 +57,8 @@ animations/leave_default_wait=true
 animations/cross_fade_default_length=0.5
 choices/autofocus_first=true
 choices/delay=0.2
-choices/reveal_delay=0
-choices/reveal_by_input=false
+choices/reveal_delay=0.0
+choices/reveal_by_input=true
 save/autosave_delay=60.0
 save/encryption_on_exports_only=true
 text/autopauses={}
@@ -74,6 +76,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+layout/end_behaviour=2
 
 [display]
 

@@ -16,7 +16,50 @@ The door opens itself, you walk in…
 [wait time="1.0"]
 # inside cafe
 [background arg="#000000ff" fade="0.2"]
+audio "res://assets/sfx/rain_ambience.wav" [volume="0.0" bus="" sync="music"]
+audio music "res://assets/music/Kafe Loop.wav" [volume="0.0" sync="music"]
+[signal arg_type="dict" arg="{"scene":"bg_interior"}"]
 [background arg="res://assets/art/cafe_interior.png" fade="0.5" wait="true"]
 join Barista center [animation="Slide From Left" length="5.0" mirrored="true"]
 As soon as you walk in, you see a tall, blonde, mysterious foreign looking guy. He seems to be making coffee.
 [background arg="res://assets/art/cafe_interior.JPG" fade="0.7" wait="true"]
+Barista: Welcome to The Moving Kafe.
+You: Hello
+You: Do you serve …what they call coffee here? I heard so much about this place, I didn’t know it was run by a foreigner…
+He doesn’t look up to me. He continues to make his coffee.
+Barista: Come sit. I serve the best coffee in this country.
+- Sit
+	set {coffee_up} += 1.0
+	You sit down. You’re curious about his background.
+	You: Why do you make coffee? And you’re not even from here. What brings you to this war-torn country?
+- Stand
+	set {coffee_down} -= 1.0
+	You stay stood up. You demand for him to tell you his background.
+	You: Why do you make coffee? You’re not even from here, Why come to this war-torn country?
+Barista: I’m not from here, I came to this place 10 years ago. It used to be so different here. Can you imagine coffee used to be where society happens… There was life and music.
+You want to know more
+You: I see… If coffee is not allowed, where did you learn to make it?
+His eyes turn sad. He finally looks up to you. His cold demeanor changed, he seems to be reminiscing about something in the past. He stays quiet.
+You realised there's also a picture of him and a woman. He was smiling in that photo, he seemed happy unlike this moment now.
+He realises you’re looking at that photo.
+- Ask about the photo
+	set {coffee_up} += 1.0
+	You: Who is that in the photo with you?
+- Dont Ask about the photo
+	set {coffee_down} -= 1.0
+	You: ...
+	[wait time="0.5"]
+Barista: That girl was someone I used to love, she taught me the art of coffee. She used to say coffee makes us awake. I wasn’t awake enough to realize what she meant back then. I still miss her a lot.
+You: What happened to her?
+He pauses.
+[wait time="2.0" hide_text="false"]
+Klaus: ... She died in the war.
+You’re slightly taken aback. But you feel bad. You relate to him.
+You: Sorry for your loss, I lost someone I loved as well.
+Klaus: I guess nobody wins in this war
+You: Yea, I lost my older brother, he died while serving the army. I barely remember what it was like. It was such a long time ago. If you don’t mind me asking, what was she like, this girl that you loved?
+His mind wanders back too
+Klaus: She loved people, she didn’t believe in a divided society with powerful people on the top. Corruption, lies, surveillance, that’s what people do. Do you still believe coffee should be allowed?
+You struggle internally. You’ve been told throughout your entire life that coffee is something to be avoided. Your family never discusses it.
+You accepted that they will never say why, that’s why you came today to try it, hoping to also understand why it was not allowed.
+You: Is that the reason why coffee is banned? Because it brings people together?
