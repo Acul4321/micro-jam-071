@@ -19,7 +19,7 @@ func _on_dialogic_variable_changed(info: Dictionary) -> void:
 		var coffee := float(info.get("new_value", Dialogic.VAR.get_variable("coffee", 0)))
 		if coffee < last_coffee_value:
 			var decrease := last_coffee_value - coffee
-			lowest_caffeine_level = maxf(0.0, lowest_caffeine_level - decrease * 10.0)
+			lowest_caffeine_level = maxf(0.0, lowest_caffeine_level - decrease * 25.0)
 		last_coffee_value = coffee
 		_tween_to_lowest_level()
 

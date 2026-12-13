@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw0e3jo2hynh4"
-path="res://.godot/imported/door_close.JPG-3a7134c579c0149f649930361087491a.ctex"
+uid="uid://cxyhwtl3jnljc"
+path="res://.godot/imported/alley_blank.PNG-aeb61a2ce2722f571eb962cfb83ad712.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/door_close.JPG"
-dest_files=["res://.godot/imported/door_close.JPG-3a7134c579c0149f649930361087491a.ctex"]
+source_file="res://assets/art/alley_blank.PNG"
+dest_files=["res://.godot/imported/alley_blank.PNG-aeb61a2ce2722f571eb962cfb83ad712.ctex"]
 
 [params]
 

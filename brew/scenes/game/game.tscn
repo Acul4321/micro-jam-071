@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ejjwepcyl5j2"]
 
 [ext_resource type="Script" uid="uid://dhyp8qvcvpybg" path="res://scenes/game/game.gd" id="1_sul5r"]
-[ext_resource type="Texture2D" uid="uid://bw0e3jo2hynh4" path="res://assets/art/door_close.JPG" id="2_7h61r"]
+[ext_resource type="Texture2D" uid="uid://by4spirtu8yty" path="res://assets/art/alley_closed.PNG" id="2_5i0tg"]
 [ext_resource type="Texture2D" uid="uid://bm2imdur7ih7m" path="res://assets/art/cafe_interior.png" id="3_0sr1o"]
 [ext_resource type="AudioStream" uid="uid://c4ssv8xqy2iyq" path="res://assets/music/KMK Menu BGM.wav" id="4_kelw5"]
 [ext_resource type="Script" uid="uid://bc5cigrsbrjho" path="res://scripts/coffee_bar.gd" id="5_coffee_bar"]
@@ -20,10 +20,9 @@ script = ExtResource("1_sul5r")
 
 [node name="bgOpening" type="Sprite2D" parent="." unique_id=1903837917]
 unique_name_in_owner = true
-visible = false
-position = Vector2(577.00006, 325)
-scale = Vector2(0.48582327, 0.48582318)
-texture = ExtResource("2_7h61r")
+position = Vector2(576, 319)
+scale = Vector2(0.28854218, 0.28854212)
+texture = ExtResource("2_5i0tg")
 
 [node name="bgInterior" type="Sprite2D" parent="." unique_id=235906837]
 unique_name_in_owner = true
@@ -38,8 +37,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 250.545
-offset_right = 250.545
+offset_left = 46.515
+offset_right = 46.515
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -58,7 +57,7 @@ layout_mode = 2
 [node name="Title" type="RichTextLabel" parent="UI/HBoxContainer/CenterContainer/VBoxContainer" unique_id=1162599816]
 layout_mode = 2
 theme = SubResource("Theme_60wg0")
-theme_override_colors/default_color = Color(0.22388706, 0.22388706, 0.22388703, 1)
+theme_override_colors/default_color = Color(0.7470839, 0.759843, 0.6023646, 1)
 theme_override_font_sizes/normal_font_size = 75
 bbcode_enabled = true
 text = "[wave amp=50 freq=2]Klaus's Moving Kafe[/wave]"
@@ -75,6 +74,7 @@ alignment = 1
 
 [node name="playButton" type="Button" parent="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1258036179]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 text = "Play"
 
@@ -84,6 +84,7 @@ layout_mode = 2
 
 [node name="quitButton" type="Button" parent="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1826689377]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 text = "Quit"
 
@@ -97,18 +98,20 @@ unique_name_in_owner = true
 visible = false
 
 [node name="CaffeineLabel" type="Label" parent="CaffeineHUD" unique_id=1695933381]
-offset_left = 820.0
-offset_top = 18.0
-offset_right = 1120.0
-offset_bottom = 42.0
+offset_left = 1066.0
+offset_top = 457.0
+offset_right = 1366.0
+offset_bottom = 481.0
+rotation = -1.5707964
 text = "Caffeine Level"
 
 [node name="CoffeeBar" type="ProgressBar" parent="CaffeineHUD" unique_id=592730857]
 unique_name_in_owner = true
-offset_left = 820.0
-offset_top = 42.0
-offset_right = 1120.0
-offset_bottom = 70.0
+offset_left = 1094.0
+offset_top = 463.0
+offset_right = 1394.0
+offset_bottom = 491.0
+rotation = -1.5707964
 value = 50.0
 script = ExtResource("5_coffee_bar")
 

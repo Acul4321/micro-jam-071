@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx1aptdgmpmu1"
-path="res://.godot/imported/door_open.JPG-d061bacb503376e00b64b0fd4bf7d07e.ctex"
+uid="uid://d0f4oeo78gy5"
+path="res://.godot/imported/alley_open_sil.PNG-8eb803d0e4fa848fe670d039eb07d663.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/door_open.JPG"
-dest_files=["res://.godot/imported/door_open.JPG-d061bacb503376e00b64b0fd4bf7d07e.ctex"]
+source_file="res://assets/art/alley_open_sil.PNG"
+dest_files=["res://.godot/imported/alley_open_sil.PNG-8eb803d0e4fa848fe670d039eb07d663.ctex"]
 
 [params]
 
