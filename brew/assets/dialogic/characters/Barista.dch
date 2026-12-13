@@ -17,9 +17,27 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"closed": {
+"export_overrides": {
+"image": "\"res://assets/art/kalus_eyes.PNG\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"happy": {
+"export_overrides": {
+"image": "\"res://assets/art/klaus_smile.PNG\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "normal": {
 "export_overrides": {
-"image": "\"res://assets/art/Klaus.png\""
+"image": "\"res://assets/art/klaus_normal.PNG\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

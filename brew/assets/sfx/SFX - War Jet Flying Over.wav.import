@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c87tyxsi7p0k0"
+path="res://.godot/imported/SFX - War Jet Flying Over.wav-873b91640124deb5d88dfde0d0dd7592.sample"
+
+[deps]
+
+source_file="res://assets/sfx/SFX - War Jet Flying Over.wav"
+dest_files=["res://.godot/imported/SFX - War Jet Flying Over.wav-873b91640124deb5d88dfde0d0dd7592.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

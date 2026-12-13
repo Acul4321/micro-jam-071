@@ -3,14 +3,14 @@ extends Node2D
 const fade_duration : float = 1.0
 const GAME_TIMELINE := "game"
 @onready var ui: Control = %UI
-@onready var coffee_bar: ProgressBar = %CoffeeBar
+@onready var caffeine_hud: CanvasLayer = %CaffeineHUD
 
 @onready var bg_opening: Sprite2D = %bgOpening
 @onready var bg_interior: Sprite2D = %bgInterior
 
 func _ready() -> void:
 	Dialogic.signal_event.connect(_on_dialogic_signal_event)
-	coffee_bar.hide()
+	caffeine_hud.hide()
 	change_scene(bg_opening)
 
 func _on_play_button_pressed() -> void:
@@ -24,7 +24,6 @@ func _on_play_button_pressed() -> void:
 	tween.tween_property(ui, "modulate:a", 0.0, fade_duration)
 	await tween.finished
 	%UI.visible = false
-	coffee_bar.show()
 
 	# start sequence
 	Dialogic.start(GAME_TIMELINE)
@@ -36,13 +35,17 @@ func _on_dialogic_signal_event(argument: Variant) -> void:
 	if not argument is Dictionary:
 		return
 
-	match argument.get("scene", ""):
-		"bg_opening":
-			change_scene(bg_opening)
-		"bg_interior":
-			change_scene(bg_interior)
-		_:
-			push_warning("Unknown scene in Dialogic signal: %s" % argument.get("scene", ""))
+	if argument.has("caffeine_toggle"):
+		caffeine_hud.visible = bool(argument["caffeine_toggle"])
+
+	if argument.has("scene"):
+		match argument["scene"]:
+			"bg_opening":
+				change_scene(bg_opening)
+			"bg_interior":
+				change_scene(bg_interior)
+			_:
+				push_warning("Unknown scene in Dialogic signal: %s" % argument["scene"])
 	
 func change_scene(scene):
 	if scene == %bgOpening:

@@ -86,16 +86,18 @@ stream = ExtResource("4_kelw5")
 volume_db = -9.442
 autoplay = true
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=885458842]
+[node name="CaffeineHUD" type="CanvasLayer" parent="." unique_id=885458842]
+unique_name_in_owner = true
+visible = false
 
-[node name="CaffeineLabel" type="Label" parent="HUD" unique_id=1695933381]
+[node name="CaffeineLabel" type="Label" parent="CaffeineHUD" unique_id=1695933381]
 offset_left = 820.0
 offset_top = 18.0
 offset_right = 1120.0
 offset_bottom = 42.0
 text = "Caffeine Level"
 
-[node name="CoffeeBar" type="ProgressBar" parent="HUD" unique_id=592730857]
+[node name="CoffeeBar" type="ProgressBar" parent="CaffeineHUD" unique_id=592730857]
 unique_name_in_owner = true
 offset_left = 820.0
 offset_top = 42.0

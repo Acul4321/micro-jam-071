@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bnh0j5b1qggsh"
+path="res://.godot/imported/Kafe Ambient Ending.wav-414dc5da075b59f51ab27741088a0cd8.sample"
+
+[deps]
+
+source_file="res://assets/music/Kafe Ambient Ending.wav"
+dest_files=["res://.godot/imported/Kafe Ambient Ending.wav-414dc5da075b59f51ab27741088a0cd8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
