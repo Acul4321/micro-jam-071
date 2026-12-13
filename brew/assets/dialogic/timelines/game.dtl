@@ -54,7 +54,7 @@ He realises you’re looking at that photo.
 Barista: That girl was someone I used to love, she taught me the art of coffee. She used to say coffee makes us awake. I wasn’t awake enough to realize what she meant back then. I still miss her a lot.
 You: What happened to her?
 He pauses.
-Klaus: ... [pause=1.0]She died in the war.
+Klaus: ... [pause=2.0]She died in the war.
 You’re slightly taken aback. But you feel bad. You relate to him.
 You: Sorry for your loss, I lost someone I loved as well.
 Klaus: I guess nobody wins in this war
@@ -69,7 +69,7 @@ Barista: People from all social classes gathered to share what they know, it was
 You: So, I take it that the government didn’t like that?
 Barista: You know, people used to mostly drink beer or wine. When coffee shops started getting popular, it replaced the alcohol sluggishness with caffeinated focus, fueling intense intellectual and political arguments.
 Barista: When people started criticizing and having opinions in a group, the government became scared of that.
-Barista:  I guess they didn’t want us to be talking behind their backs.
+Barista: I guess they didn’t want us to be talking behind their backs.
 audio "res://assets/sfx/SFX - pouring coffee.mp3"
 He pours the coffee into an intricate glass, and puts it in front of me.
 Barista: What do you think of coffee then? Since you’re here?
@@ -86,10 +86,10 @@ Klaus: The world is rarely black and white. What’s good and bad cannot be seen
 You’re intrigued by this mysterious man, who seems to know a lot. It scares you that he’s telling you a lot of things that were never mentioned in your household. However, you feel the need to know this forbidden, unspoken knowledge.
 You: What was it like back then? You know, before things were ‘different’? Were people happy?
 Klaus: When I first arrived here ten years ago, people were often poor, but being poor did not stop them from being happy, at least people were free. I remember she told me that she wished that men and women should get a say in what their futures hold, even if it takes many upheavals and years to change things. I got inspired in a way I never did before I got here, she changed me. And that’s why I will finish what she started.
- You cannot imagine what the world would look like, without the system. You grew up in a place where rules are not to be questioned, you grew up well off. Changing the system could jeopardize everything you have now, but that could also mean the world could be a better place. Would you put down everything you have to risk it all?
-You begin to question him on his ideas, to understand his point of view. 
+You cannot imagine what the world would look like, without the system. You grew up in a place where rules are not to be questioned, you grew up well off. Changing the system could jeopardize everything you have now, but that could also mean the world could be a better place. Would you put down everything you have to risk it all?
+You begin to question him on his ideas, to understand his point of view.
 You: So what are your true thoughts on the system?
- He looks at me.
+He looks at me.
 Barista: To them, sitting together in a coffee shop means challenging the system, do you not think the world needs changing?
 - I think coffee is harmless.
 	set {coffee} -= 1.0
@@ -109,3 +109,6 @@ if {coffee_up} > 0.0:
 else:
 	# bad ending
 	Barista: yo u dead now, L ratio
+	[signal arg_type="dict" arg="{"dead":true}"]
+	Barista: Goodbye
+	[wait time="10.0" hide_text="false"]

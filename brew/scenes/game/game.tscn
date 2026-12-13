@@ -5,9 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bm2imdur7ih7m" path="res://assets/art/cafe_interior.png" id="3_0sr1o"]
 [ext_resource type="AudioStream" uid="uid://c4ssv8xqy2iyq" path="res://assets/music/KMK Menu BGM.wav" id="4_kelw5"]
 [ext_resource type="Script" uid="uid://bc5cigrsbrjho" path="res://scripts/coffee_bar.gd" id="5_coffee_bar"]
+[ext_resource type="Shader" uid="uid://b8vawbax8ntaw" path="res://shaders/consciousness_loss.gdshader" id="6_consciousness_shader"]
 
 [sub_resource type="Theme" id="Theme_60wg0"]
 Label/font_sizes/font_size = 35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_consciousness"]
+shader = ExtResource("6_consciousness_shader")
+shader_parameter/progress = 0.0
+shader_parameter/edge_softness = 0.16
 
 [node name="Game" type="Node2D" unique_id=2045628080]
 script = ExtResource("1_sul5r")
@@ -105,6 +111,20 @@ offset_right = 1120.0
 offset_bottom = 70.0
 value = 50.0
 script = ExtResource("5_coffee_bar")
+
+[node name="ConsciousnessOverlayLayer" type="CanvasLayer" parent="." unique_id=2037166441]
+layer = 10
+
+[node name="ConsciousnessOverlay" type="ColorRect" parent="ConsciousnessOverlayLayer" unique_id=746030742]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_consciousness")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]
