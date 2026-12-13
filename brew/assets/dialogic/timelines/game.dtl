@@ -29,11 +29,11 @@ You: Do you serve …what they call coffee here? I heard so much about this plac
 He doesn’t look up to me. He continues to make his coffee.
 Barista: Come sit. I serve the best coffee in this country.
 - Sit
-	set {coffee_up} += 1.0
+	set {coffee_up} += 1
 	You sit down. You’re curious about his background.
 	You: Why do you make coffee? And you’re not even from here. What brings you to this war-torn country?
 - Stand
-	set {coffee_down} -= 1.0
+	set {coffee_down} += 1
 	You stay stood up. You demand for him to tell you his background.
 	You: Why do you make coffee? You’re not even from here, Why come to this war-torn country?
 Barista: I’m not from here, I came to this place 10 years ago. It used to be so different here. Can you imagine coffee used to be where society happens… There was life and music.
@@ -43,10 +43,10 @@ His eyes turn sad. He finally looks up to you. His cold demeanor changed, he see
 You realised there's also a picture of him and a woman. He was smiling in that photo, he seemed happy unlike this moment now.
 He realises you’re looking at that photo.
 - Ask about the photo
-	set {coffee_up} += 1.0
+	set {coffee_up} += 1
 	You: Who is that in the photo with you?
 - Dont Ask about the photo
-	set {coffee_down} -= 1.0
+	set {coffee_down} += 1
 	You: ...
 	[wait time="0.5"]
 Barista: That girl was someone I used to love, she taught me the art of coffee. She used to say coffee makes us awake. I wasn’t awake enough to realize what she meant back then. I still miss her a lot.

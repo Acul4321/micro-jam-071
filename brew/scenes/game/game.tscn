@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bw0e3jo2hynh4" path="res://assets/art/door_close.JPG" id="2_7h61r"]
 [ext_resource type="Texture2D" uid="uid://bm2imdur7ih7m" path="res://assets/art/cafe_interior.png" id="3_0sr1o"]
 [ext_resource type="AudioStream" uid="uid://c4ssv8xqy2iyq" path="res://assets/music/KMK Menu BGM.wav" id="4_kelw5"]
+[ext_resource type="Script" uid="uid://bc5cigrsbrjho" path="res://scripts/coffee_bar.gd" id="5_coffee_bar"]
 
 [sub_resource type="Theme" id="Theme_60wg0"]
 Label/font_sizes/font_size = 35
@@ -84,6 +85,24 @@ text = "Quit"
 stream = ExtResource("4_kelw5")
 volume_db = -9.442
 autoplay = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=885458842]
+
+[node name="CaffeineLabel" type="Label" parent="HUD" unique_id=1695933381]
+offset_left = 820.0
+offset_top = 18.0
+offset_right = 1120.0
+offset_bottom = 42.0
+text = "Caffeine Level"
+
+[node name="CoffeeBar" type="ProgressBar" parent="HUD" unique_id=592730857]
+unique_name_in_owner = true
+offset_left = 820.0
+offset_top = 42.0
+offset_right = 1120.0
+offset_bottom = 70.0
+value = 50.0
+script = ExtResource("5_coffee_bar")
 
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]

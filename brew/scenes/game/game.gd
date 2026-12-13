@@ -3,12 +3,14 @@ extends Node2D
 const fade_duration : float = 1.0
 const GAME_TIMELINE := "game"
 @onready var ui: Control = %UI
+@onready var coffee_bar: ProgressBar = %CoffeeBar
 
 @onready var bg_opening: Sprite2D = %bgOpening
 @onready var bg_interior: Sprite2D = %bgInterior
 
 func _ready() -> void:
 	Dialogic.signal_event.connect(_on_dialogic_signal_event)
+	coffee_bar.hide()
 	change_scene(bg_opening)
 
 func _on_play_button_pressed() -> void:
@@ -22,6 +24,7 @@ func _on_play_button_pressed() -> void:
 	tween.tween_property(ui, "modulate:a", 0.0, fade_duration)
 	await tween.finished
 	%UI.visible = false
+	coffee_bar.show()
 
 	# start sequence
 	Dialogic.start(GAME_TIMELINE)
