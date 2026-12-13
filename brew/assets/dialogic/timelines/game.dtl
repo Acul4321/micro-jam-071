@@ -16,7 +16,7 @@ audio "res://assets/sfx/chimes in.wav"
 The door opens itself, you walk in…
 [wait time="1.0"]
 # inside cafe
-audio "res://assets/sfx/rain_ambience.wav" [volume="-5.0" bus="" sync="music"]
+audio "res://assets/sfx/rain_ambience.wav" [volume="-15.0" bus="" sync="music"]
 audio music "res://assets/music/Kafe Loop.wav" [volume="0.0" sync="music"]
 [signal arg_type="dict" arg="{"caffeine_toggle":true}"]
 [signal arg_type="dict" arg="{"scene":"bg_interior"}"]
@@ -115,9 +115,12 @@ else:
 		[signal arg_type="dict" arg="{"dead":true}"]
 		Barista: Goodbye
 		[wait time="10.0" hide_text="false"]
+		set {ending} = 0.0
+		[signal arg_type="dict" arg="{"ending_overlay":true,"ending":"dead"}"]
 		[end_timeline]
 Klaus: Thank you for coming, it was good to meet you.
 leave --All-- [animation="Instant Out" length="0.0" mirrored="true"]
+[signal arg_type="dict" arg="{"caffeine_toggle":false}"]
 [background arg="#000000ff" fade="0.2"]
 [background arg="res://assets/art/door_open.JPG" fade="0.0"]
 audio music "res://assets/sfx/rain_ambience.wav" [volume="0.0"]
@@ -131,3 +134,6 @@ The door slams behind you.
 You look back and all you see if a brick wall where the door to the Kafe used to be.
 You: Oh its gone
 You: I wonder if he'll ask me to gather intel?
+set {ending} = 1.0
+[signal arg_type="dict" arg="{"ending_overlay":true,"ending":"joined"}"]
+[end_timeline]

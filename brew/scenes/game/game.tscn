@@ -113,7 +113,9 @@ value = 50.0
 script = ExtResource("5_coffee_bar")
 
 [node name="ConsciousnessOverlayLayer" type="CanvasLayer" parent="." unique_id=2037166441]
+unique_name_in_owner = true
 layer = 10
+visible = false
 
 [node name="ConsciousnessOverlay" type="ColorRect" parent="ConsciousnessOverlayLayer" unique_id=746030742]
 unique_name_in_owner = true
@@ -126,5 +128,67 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="EndingOverlayLayer" type="CanvasLayer" parent="." unique_id=1007320612]
+layer = 20
+
+[node name="EndingOverlay" type="Control" parent="EndingOverlayLayer" unique_id=1007320613]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="EndingOverlayLayer/EndingOverlay" unique_id=1007320614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.012, 0.01, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="EndingOverlayLayer/EndingOverlay" unique_id=1007320615]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="EndingOverlayLayer/EndingOverlay/CenterContainer" unique_id=1007320618]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="EndingTitle" type="Label" parent="EndingOverlayLayer/EndingOverlay/CenterContainer/Content" unique_id=1007320619]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.73, 0.48, 1)
+theme_override_font_sizes/font_size = 38
+text = "Ending"
+horizontal_alignment = 1
+
+[node name="EndingMessage" type="Label" parent="EndingOverlayLayer/EndingOverlay/CenterContainer/Content" unique_id=1007320620]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Your story has reached an ending."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="EndingOverlayLayer/EndingOverlay/CenterContainer/Content" unique_id=1007320621]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="EndingQuitButton" type="Button" parent="EndingOverlayLayer/EndingOverlay/CenterContainer/Content/Buttons" unique_id=1007320623]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "Quit"
+
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="EndingOverlayLayer/EndingOverlay/CenterContainer/Content/Buttons/EndingQuitButton" to="." method="_on_ending_quit_button_pressed"]

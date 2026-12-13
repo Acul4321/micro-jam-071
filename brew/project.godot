@@ -40,7 +40,8 @@ variables={
 "visited": 0
 },
 "@CHARACTER": {},
-"coffee": 0
+"coffee": 0,
+"ending": 0
 }
 glossary/default_case_sensitive=true
 text/letter_speed=0.01
