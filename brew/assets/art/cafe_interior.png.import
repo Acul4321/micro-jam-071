@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beqbwxq5gxfk6"
-path="res://.godot/imported/cafe_interior.JPG-109457333153e7df69886e45c7a79fe0.ctex"
+uid="uid://bm2imdur7ih7m"
+path="res://.godot/imported/cafe_interior.png-c6030951c136c4c3712a3360e1e9af3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/cafe_interior.JPG"
-dest_files=["res://.godot/imported/cafe_interior.JPG-109457333153e7df69886e45c7a79fe0.ctex"]
+source_file="res://assets/art/cafe_interior.png"
+dest_files=["res://.godot/imported/cafe_interior.png-c6030951c136c4c3712a3360e1e9af3f.ctex"]
 
 [params]
 

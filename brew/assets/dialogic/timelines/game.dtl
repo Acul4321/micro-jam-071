@@ -1,16 +1,22 @@
-# opening scene leading to mystery door
-[background arg="res://assets/art/door_close.JPG" fade="0.0" transition="Simple Fade"]
-audio "res://assets/sfx/rain_ambience.wav" [volume="-20.0"]
+audio music "res://assets/sfx/rain_ambience.wav" [volume="0.0"]
 [wait time="2.0"]
+World war is happening. The country has a civil war ongoing. Coffeeshops have been banned since ten years ago, nobody really knows why.
+But there is a rumor among the servants that you can still find the last remaining coffee shop. It’s rumored to be called “the moving kafe”...
+[wait time="1.0"]
+You walk to the alleyway and see a door that the servants described.
 audio "res://assets/sfx/steps.wav"
+You stand close and remember the secret password, you knock 4 times.
 [wait time="3.0"]
-[background arg="res://assets/art/door_open.JPG" fade="0.0"]
+audio "res://assets/sfx/knock.wav"
+Footsteps…
+[background arg="res://assets/art/door_open.JPG" fade="0.3"]
 audio "res://assets/sfx/creaky_door_open.wav"
-join Customer center
-Barista: I wonder where this leads to
+audio "res://assets/sfx/chimes in.wav"
+The door opens itself, you walk in…
+[wait time="1.0"]
 # inside cafe
-[background arg="res://assets/art/cafe_interior.JPG" fade="0.0"]
-join Barista left [animation="Slide From Left" length="0.1" mirrored="true"]
-join Customer right [animation="Slide From Left" length="0.6"]
-Barista: Hello Welcome In
-Customer: Thanks broski
+[background arg="#000000ff" fade="0.2"]
+[background arg="res://assets/art/cafe_interior.png" fade="0.5" wait="true"]
+join Barista center [animation="Slide From Left" length="5.0" mirrored="true"]
+As soon as you walk in, you see a tall, blonde, mysterious foreign looking guy. He seems to be making coffee.
+[background arg="res://assets/art/cafe_interior.JPG" fade="0.7" wait="true"]

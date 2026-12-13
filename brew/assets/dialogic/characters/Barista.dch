@@ -7,14 +7,14 @@
 "prefix": "",
 "sound_mood_default": "",
 "sound_moods": {},
-"style": "",
+"style": "VisualNovel_Style",
 "suffix": ""
 },
 &"default_portrait": "normal",
 &"description": "",
 &"display_name": "Barista",
 &"mirror": false,
-&"nicknames": ["Klaus"],
+&"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
 "normal": {

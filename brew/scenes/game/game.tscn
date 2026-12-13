@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://ejjwepcyl5j2"]
 
 [ext_resource type="Script" uid="uid://dhyp8qvcvpybg" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="Texture2D" uid="uid://bw0e3jo2hynh4" path="res://assets/art/door_close.JPG" id="2_7h61r"]
 
 [sub_resource type="Theme" id="Theme_60wg0"]
 Label/font_sizes/font_size = 35
 
 [node name="Game" type="Node2D" unique_id=2045628080]
 script = ExtResource("1_sul5r")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1903837917]
+position = Vector2(577.00006, 325)
+scale = Vector2(0.48582327, 0.48582318)
+texture = ExtResource("2_7h61r")
 
 [node name="UI" type="Control" parent="." unique_id=559029133]
 unique_name_in_owner = true
@@ -34,6 +40,7 @@ layout_mode = 2
 [node name="Title" type="RichTextLabel" parent="UI/HBoxContainer/CenterContainer/VBoxContainer" unique_id=1162599816]
 layout_mode = 2
 theme = SubResource("Theme_60wg0")
+theme_override_colors/default_color = Color(0.22388706, 0.22388706, 0.22388703, 1)
 theme_override_font_sizes/normal_font_size = 75
 bbcode_enabled = true
 text = "[wave amp=50 freq=2]Klaus's Moving Kafe[/wave]"

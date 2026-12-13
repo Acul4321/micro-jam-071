@@ -22,16 +22,18 @@ Dialogic="*uid://ds2q0uclmolvu"
 
 directories/dch_directory={
 "Barista": "res://assets/dialogic/characters/Barista.dch",
-"Customer": "res://assets/dialogic/characters/Customer.dch"
+"Klaus": "res://assets/dialogic/characters/Klaus.dch",
+"You": "res://assets/dialogic/characters/You.dch"
 }
 directories/dtl_directory={
 "game": "res://assets/dialogic/timelines/game.dtl"
 }
 layout/style_directory={
 "": "res://assets/dialogic/styles/visual_novel.tres",
+"VisualNovel_Style": "res://assets/dialogic/styles/VisualNovelStyle.tres",
 "visual_novel": "res://assets/dialogic/styles/visual_novel.tres"
 }
-layout/style_list=["res://assets/dialogic/styles/visual_novel.tres"]
+layout/style_list=["res://assets/dialogic/styles/visual_novel.tres", "res://assets/dialogic/styles/VisualNovelStyle.tres"]
 layout/default_style="res://assets/dialogic/styles/visual_novel.tres"
 variables={
 "$TIMELINE": {

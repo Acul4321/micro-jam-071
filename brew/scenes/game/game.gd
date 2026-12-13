@@ -14,6 +14,7 @@ func _on_play_button_pressed() -> void:
 	var tween := create_tween()
 	tween.tween_property(ui, "modulate:a", 0.0, fade_duration)
 	await tween.finished
+	%UI.visible = false
 
 	# start sequence
 	Dialogic.start(GAME_TIMELINE)
