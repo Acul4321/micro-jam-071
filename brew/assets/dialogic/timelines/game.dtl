@@ -16,7 +16,6 @@ audio "res://assets/sfx/chimes in.wav"
 The door opens itself, you walk in…
 [wait time="1.0"]
 # inside cafe
-[background arg="#000000ff" fade="0.2"]
 audio "res://assets/sfx/rain_ambience.wav" [volume="-5.0" bus="" sync="music"]
 audio music "res://assets/music/Kafe Loop.wav" [volume="0.0" sync="music"]
 [signal arg_type="dict" arg="{"caffeine_toggle":true}"]
@@ -91,7 +90,7 @@ You begin to question him on his ideas, to understand his point of view.
 You: So what are your true thoughts on the system?
 He looks at me.
 Barista: To them, sitting together in a coffee shop means challenging the system, do you not think the world needs changing?
-- I think coffee is harmless.
+- I’m sure there’s a reason why it was not allowed.
 	set {coffee} -= 1.0
 	You feel him, you think back of all those times when your parents looked weird when you mentioned you wanted to do certain things, such as hanging out with the people from different societal circles, it didn’t make sense, just like drinking coffee.
 	You: I think maybe coffee is harmless in a way that we don’t know? I’m sure there’s a reason why it was not allowed, what do you think?
@@ -102,13 +101,33 @@ Barista: To them, sitting together in a coffee shop means challenging the system
 	You: I always thought it was weird that they would stop us from doing something harmless, maybe they’re hiding something important that we should know?
 audio music "res://assets/music/Kafe Ambient Ending.wav"
 # outcome endings
-if {coffee_up} > 0.0:
+if {coffee} > 0.0:
 	# good ending
 	Barista: yo welcome to the resistance
 	Klaus: My name is Klaus good to have u onboard.
 else:
 	# bad ending
-	Barista: yo u dead now, L ratio
-	[signal arg_type="dict" arg="{"dead":true}"]
-	Barista: Goodbye
-	[wait time="10.0" hide_text="false"]
+	Barista: do you want to join, i will give you an antadote
+	- Yes
+		Klaus: My name is Klaus, welcome to the resistence.
+		Klaus: I will be in contact soon.
+	- No
+		[signal arg_type="dict" arg="{"dead":true}"]
+		Barista: Goodbye
+		[wait time="10.0" hide_text="false"]
+		[end_timeline]
+Klaus: Thank you for coming, it was good to meet you.
+leave --All-- [animation="Instant Out" length="0.0" mirrored="true"]
+[background arg="#000000ff" fade="0.2"]
+[background arg="res://assets/art/door_open.JPG" fade="0.0"]
+audio music "res://assets/sfx/rain_ambience.wav" [volume="0.0"]
+audio "res://assets/sfx/chimes out.wav"
+[wait time="2.0"]
+[background arg="res://assets/art/door_close.JPG" fade="0.0"]
+audio "res://assets/sfx/door_slam.mp3" [volume="5.0"]
+The door slams behind you.
+[signal arg_type="dict" arg="{"scene":"bg_opening"}"]
+# you leave the place and the door shuts behind you
+You look back and all you see if a brick wall where the door to the Kafe used to be.
+You: Oh its gone
+You: I wonder if he'll ask me to gather intel?
