@@ -31,6 +31,19 @@ scene = ExtResource("5_wepao")
 [sub_resource type="Resource" id="Resource_d68up"]
 script = ExtResource("2_u42ki")
 scene = ExtResource("6_7nv77")
+overrides = {
+"box_color_custom": "Color(1, 1, 1, 1)",
+"box_color_use_global": "false",
+"box_panel": "\"res://assets/dialogic/styles/cafe_textbox_panel.tres\"",
+"name_label_box_modulate": "Color(1, 1, 1, 1)",
+"name_label_box_panel": "\"res://assets/dialogic/styles/cafe_name_panel.tres\"",
+"name_label_box_use_global_color": "false",
+"name_label_custom_color": "Color(0.96, 0.82, 0.57, 1)",
+"name_label_use_character_color": "true",
+"name_label_use_global_color": "false",
+"text_custom_color": "Color(0.94, 0.92, 0.86, 1)",
+"text_use_global_color": "false"
+}
 
 [sub_resource type="Resource" id="Resource_n3aww"]
 script = ExtResource("2_u42ki")
@@ -39,6 +52,18 @@ scene = ExtResource("7_rf3vv")
 [sub_resource type="Resource" id="Resource_ekvik"]
 script = ExtResource("2_u42ki")
 scene = ExtResource("8_2i8ma")
+overrides = {
+"boxes_stylebox_focused": "\"res://assets/dialogic/styles/cafe_choice_hover.tres\"",
+"boxes_stylebox_hovered": "\"res://assets/dialogic/styles/cafe_choice_hover.tres\"",
+"boxes_stylebox_normal": "\"res://assets/dialogic/styles/cafe_choice_normal.tres\"",
+"font_size_custom": "19",
+"font_size_use_global": "false",
+"text_color_custom": "Color(0.94, 0.92, 0.86, 1)",
+"text_color_focused": "Color(1, 0.91, 0.68, 1)",
+"text_color_hovered": "Color(1, 0.91, 0.68, 1)",
+"text_color_pressed": "Color(0.82, 0.71, 0.51, 1)",
+"text_color_use_global": "false"
+}
 
 [sub_resource type="Resource" id="Resource_4k8em"]
 script = ExtResource("2_u42ki")
@@ -63,4 +88,4 @@ layer_info = {
 "16": SubResource("Resource_4k8em"),
 "17": SubResource("Resource_nq55j")
 }
-metadata/_latest_layer = "17"
+metadata/_latest_layer = "10"

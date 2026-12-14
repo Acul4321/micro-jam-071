@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cmqdpkjf5v0yt"
+path="res://.godot/imported/chimes out.wav-3eb3562e0f2bf5c66f43d330fdcdad56.sample"
+
+[deps]
+
+source_file="res://assets/sfx/chimes out.wav"
+dest_files=["res://.godot/imported/chimes out.wav-3eb3562e0f2bf5c66f43d330fdcdad56.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

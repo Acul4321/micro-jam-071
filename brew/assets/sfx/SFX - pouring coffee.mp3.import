@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b37n47hy6bebu"
+path="res://.godot/imported/SFX - pouring coffee.mp3-d2766a1338450dc1d66e196622503785.mp3str"
+
+[deps]
+
+source_file="res://assets/sfx/SFX - pouring coffee.mp3"
+dest_files=["res://.godot/imported/SFX - pouring coffee.mp3-d2766a1338450dc1d66e196622503785.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

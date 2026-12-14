@@ -1,2 +1,191 @@
-audio "res://assets/sfx/rain_ambience.wav" [volume="-20.0"]
-Barista: test
+audio music "res://assets/sfx/rain_ambience.wav" [volume="0.0"]
+[wait time="2.0"]
+audio "res://assets/sfx/SFX - War Jet Flying Over.wav"
+World war is happening. The country has a civil war ongoing. Coffeeshops have been banned since ten years ago, nobody really knows why.
+But there is a rumor among the servants that you can still find the last remaining coffee shop. It’s rumored to be called “the moving kafe”...
+You are an aristocrat from a noble family who’s heard of this coffee shop from the servants this morning.
+You are curious because you’ve tried the finest things in life but not coffee. One of the servants whispered that it’s near the alleyway of that convenient store you always go to.
+[wait time="1.0"]
+You walk to the alleyway and see a door that the servants described.
+audio "res://assets/sfx/steps.wav"
+You stand close and remember the secret password, you knock 4 times.
+[wait time="3.0"]
+audio "res://assets/sfx/knock.wav"
+Footsteps…
+[background arg="res://assets/art/alley_open.PNG" fade="0.3"]
+audio "res://assets/sfx/creaky_door_open.wav"
+audio "res://assets/sfx/chimes in.wav"
+The door opens itself, you walk in…
+[wait time="1.0"]
+# inside cafe
+audio "res://assets/sfx/rain_ambience.wav" [volume="-15.0" bus="" sync="music"]
+audio music "res://assets/music/Kafe Loop.wav" [volume="0.0" sync="music"]
+[signal arg_type="dict" arg="{"caffeine_toggle":true}"]
+[signal arg_type="dict" arg="{"scene":"bg_interior"}"]
+[background arg="res://assets/art/cafe_interior.png" fade="0.5" wait="true"]
+join Barista (normal) center [animation="Slide From Left" length="5.0" mirrored="true"]
+As soon as you walk in, you see a tall, blonde, mysterious foreign looking guy. He seems to be making coffee.
+[background arg="res://assets/art/cafe_interior.JPG" fade="0.7" wait="true"]
+Barista: Welcome to The Moving Kafe.
+You: Hello
+You: Do you serve …what they call coffee here? I heard so much about this place, I didn’t know it was run by a foreigner…
+He doesn’t look up to me. He continues to make his coffee.
+Barista (normal): Come sit. I serve the best coffee in this country.
+- Sit
+	set {coffee} += 1.0
+	You sit down. You’re curious about his background.
+	You: Why do you make coffee? And you’re not even from here. What brings you to this war-torn country?
+- Stand
+	set {coffee} -= 1.0
+	You stay stood up. You demand for him to tell you his background.
+	You: Why do you make coffee? You’re not even from here, Why come to this war-torn country?
+Barista (closed): I’m not from here, I came to this place 10 years ago. It used to be so different here. Can you imagine coffee used to be where society happens… There was life and music.
+You want to know more.
+You: I see… If coffee is not allowed, where did you learn to make it?
+update Barista (normal)
+His eyes turn sad. He finally looks up to you. His cold demeanor changed, he seems to be reminiscing about something in the past. He stays quiet.
+update Barista (closed)
+You realised there's also a picture of him and a woman. He was smiling in that photo, he seemed happy unlike this moment now.
+He realises you’re looking at that photo.
+- Ask about the photo
+	set {coffee} += 1.0
+	You: Who is that in the photo with you?
+- Dont Ask about the photo
+	set {coffee} -= 1.0
+	You: ...
+	[wait time="0.5"]
+Barista (happy): That girl was someone I used to love, she taught me the art of coffee. She used to say coffee makes us awake. I wasn’t awake enough to realize what she meant back then. I still miss her a lot.
+You: What happened to her?
+He pauses.
+Barista (closed): ... [pause=2.0]She died in the war.
+You’re slightly taken aback. But you feel bad. You relate to him.
+You: Sorry for your loss, I lost someone I loved as well.
+Barista: I guess nobody wins in this war
+You: Yes, I lost my older brother, he died while serving the army. I barely remember what it was like. It was such a long time ago. If you don’t mind me asking, what was she like, this girl that you loved?
+His mind wanders back too
+Barista: She loved people, she didn’t believe in a divided society with powerful people on the top. Corruption, lies, surveillance, that’s what people do. Do you still believe coffee should be allowed?
+You struggle internally. You’ve been told throughout your entire life that coffee is something to be avoided. Your family never discusses it.
+You accepted that they will never say why, that’s why you came today to try it, hoping to also understand why it was not allowed.
+You: Is that the reason why coffee is banned? Because it brings people together?
+Barista (closed): Coffee shops used to be where people come together to discuss political ideas, there were talks of resistance.
+Barista (normal): People from all social classes gathered to share what they know, it was more accessible than the salons. When people realised there was a safe space they could confide in, they started realising that the system is flawed.
+You: So, I take it that the government didn’t like that?
+Barista: You know, people used to mostly drink beer or wine. When coffee shops started getting popular, it fuelled the intense intellectual and political arguments.
+Barista (closed): When people started criticizing and having opinions in a group, the government became scared of that.
+Barista (normal): I guess they didn’t want us to be talking behind their backs.
+audio "res://assets/sfx/SFX - pouring coffee.mp3"
+He pours the coffee into an intricate glass, and puts it in front of me.
+leave --All-- [animation="Instant Out"]
+audio "res://assets/sfx/ice_sound.wav"
+[background arg="res://assets/art/drink.PNG" fade="2.0" wait="true"]
+[wait time="5.0"]
+[background arg="res://assets/art/cafe_interior.png" fade="2.0"]
+join Barista left [animation="Instant In"]
+Barista: What do you think of coffee then? Since you’re here?
+You take a sip, the coldness of the liquid seeps into your bones. You feel a chill. There’s a sharpness that comes with the bitter notes of chocolate. It tasted sour. It tasted weird at first, you couldn't believe why people would want to drink this everyday.
+A sense of dizziness came to you after the first sip, it was too overwhelming.
+Thinking of his question, you want to tell him how you feel about the coffee you just drank.
+You place your glass back down with a slight thud, He glances at you, and patiently waits for your answer.
+- Stay curious
+	set {coffee} += 1.0
+	You explain why you’re here, you feel like you trust him.
+	You: Coffee seems to be something I was always curious about. I like to try.
+	He nods.
+- Be cautious
+	set {coffee} -= 1.0
+	You decided to be careful, your parents are political figures, saying something controversial may cause you harm.
+	You: Coffee is bad for us, I just came to find out why, it seems like the government wants what’s best for us.
+	Barista (closed): I see…
+	[wait time="1.0" hide_text="false"]
+Barista (normal): The world is rarely black and white. What’s good and bad cannot be seen until one is fully awake. It pains me to see that the generations to come won't know what it was like before the war, before things became this way.
+You’re intrigued by this mysterious man, who seems to know a lot. It scares you that he’s telling you a lot of things that were never mentioned in your household. However, you feel the need to know this forbidden, unspoken knowledge.
+You: What was it like back then? You know, before things were ‘different’? Were people happy?
+Barista (closed): When I first arrived here ten years ago, people were often poor, but being poor did not stop them from being happy, at least people were free. I remember she told me that she wished that men and women should get a say in what their futures hold, even if it takes many upheavals and years to change things. I got inspired in a way I never did before I got here, she changed me. And that’s why I will finish what she started.
+You cannot imagine what the world would look like, without the system. You grew up in a place where rules are not to be questioned, you grew up well off. Changing the system could jeopardize everything you have now, but that could also mean the world could be a better place. Would you put down everything you have to risk it all?
+You begin to question him on his ideas, to understand his point of view.
+You: So what are your true thoughts on the system?
+He looks at me.
+Barista (normal): To them, sitting together in a coffee shop means challenging the system, do you not think the world needs changing?
+- The world is fine as it is
+	set {coffee} -= 1.0
+	You feel him, you think back of all those times when your parents looked weird when you mentioned you wanted to do certain things, such as hanging out with the people from different societal circles, it didn’t make sense, just like drinking coffee.
+	You: I think maybe coffee is harmless in a way that we don’t know? I’m sure there’s a reason why it was not allowed, what do you think?
+	You’re not sure at this point, you don’t know why this man is asking for your opinion.
+- The world needs changing
+	set {coffee} += 1.0
+	You realised you’ve been raised to be ignorant. Maybe things aren’t black and white, banning coffee may seem trivial but you think the government might be hiding something.. You want to know what the barista thinks.
+	You: I always thought it was weird that they would stop us from doing something harmless, maybe they’re hiding something important that we should know?
+You cough, feeling numb. Maybe it’s the coldness from the coffee.
+He pauses and looks at the coffee in front of you, without changing any expression he pulls out a vial and drops a tiny bit of liquid into his coffee. You are surprised by this action, you, by this point, had already finished half of the coffee. The coffee tasted bittersweet.
+You started feeling a cold chill. It was not from the ice.
+You: You poisoned me?!
+You asked in disbelief.
+You: Do you know who I am?
+Throughout this whole exchange, his eyes were fixated on you. Behind this man’s calm figure, it suddenly feels wrong to underestimate his casualness for something to be taken lightly.
+A mask of intricate emotions was hidden behind this man, when you realised the coffee’s brownness started fading into a shade of amber.
+You gasp.
+The tiny drop of liquid slowly turned into an ‘ohm’ sign (Ω). You feel a sense of dread. \
+Many years ago, when you were a child. You heard the adults talk about the infamous secret meeting that almost destroyed the party. Your grandfather once told you how the country almost blew up because the rebels wanted to plot treason. You realised you’ve been tricked.
+audio music "res://assets/music/Kafe Ambient Ending.wav"
+# outcome endings
+if {coffee} >= 0.0:
+	# good ending
+	Barista (happy): Me and your values align. Welcome to the resistance...
+	label redemtion
+	Klaus: My name is Klaus.
+	He smiles at you. For the first time in your life, you feel chosen. The resistance are fighting for something revolutionary, you want to change the world.[pause=1.0] However, you feel cheated and played. There is something unsatisfactory about being in this uncertainty.
+	You: What do you mean resistance?
+	You feel scared at the same time.
+	Klaus: You will know, soon after. Take a sip first, if you want to live.
+	He hands you a hot drink.
+	You realised this man is actually dangerous. [pause=1.0] Your vision blurries.[pause=1.5]  You’ve been poisoned.
+	Klaus gives you the drink. You drink it. It burns your throat. Your numbness disapears.
+	Klaus: Long live the resistance. We shall make the country great again.
+	You know you are left with no choice, so you raise your glass in unison. You chant weakly.
+	You: Long live the resistance.
+	You: How does this operation work, now that I'm in.
+	Klaus: Not today, we shall meet again.
+	jump leaving
+else:
+	# bad ending
+	Barista (closed): It was a plot all along. You scramble to leave, but the man in front of you calmly wipes the kettle.
+	Klaus: If you leave, you die.
+	He looks at you. Coldly. Calculating. You stop.
+	You: What do you mean?
+	You start panicking. At this moment you started coughing frantically, your vision blurries. He poisoned it.
+Klaus: I’ll let you live.
+He pulls out another cup of steaming liquid. Your vision is too blurry to see, but you want to live so badly, you start reaching towards the cup. That must be the cure.
+He takes it away before you can touch it.
+Klaus: Only if you join us. That’s the only way you live from this moment onwards. It’s your choice.
+- Join him, in desperation
+	You say yes, out of desperation. You stop to think of your parents, your sister. Selfishly, you want to live for yourself, you want to escape this horrible war-torn country.
+	You don’t give a damn about this place, as long as you live, you can always get out of this.
+	jump game/redemtion
+- Reject him
+	You grew up in a strict household with no love, there’s nothing in his world for you. The only person that believed in you died. They died because of the country. You don’t want their efforts to be wasted.
+	He looks like he pities you. But he respects your decision. Maybe there’s a hint of disappointment showing. But you will never know.
+	[signal arg_type="dict" arg="{"dead":true}"]
+	You are dying. [pause=1.0]You get flashbacks of your brother, he reaches out to you. And you join him.
+	[wait time="10.0" hide_text="false"]
+	set {ending} = 0.0
+	[signal arg_type="dict" arg="{"ending_overlay":true,"ending":"dead"}"]
+	[end_timeline]
+label leaving
+leave --All-- [animation="Instant Out" length="0.0" mirrored="true"]
+[signal arg_type="dict" arg="{"caffeine_toggle":false}"]
+[background arg="#000000ff" fade="0.2"]
+[background arg="res://assets/art/alley_open_sil.PNG" fade="0.0"]
+audio "res://assets/sfx/chimes out.wav"
+[wait time="2.0"]
+[background arg="res://assets/art/alley_closed.PNG" fade="0.0"]
+audio "res://assets/sfx/door_slam.mp3" [volume="5.0"]
+The door slams behind you.
+[signal arg_type="dict" arg="{"scene":"bg_opening"}"]
+[background arg="res://assets/art/alley_blank.PNG" fade="4.0" wait="true"]
+# you leave the place and the door shuts behind you
+You look back and all you see is a brick wall where the door to the Kafe used to be.
+You: Oh its gone
+You: I wonder if he'll ask me to gather intel?
+set {ending} = 1.0
+[signal arg_type="dict" arg="{"ending_overlay":true,"ending":"joined"}"]
+[end_timeline]
