@@ -59,7 +59,7 @@ Klaus: ... [pause=2.0]She died in the war.
 You’re slightly taken aback. But you feel bad. You relate to him.
 You: Sorry for your loss, I lost someone I loved as well.
 Klaus: I guess nobody wins in this war
-You: Yea, I lost my older brother, he died while serving the army. I barely remember what it was like. It was such a long time ago. If you don’t mind me asking, what was she like, this girl that you loved?
+You: Yes, I lost my older brother, he died while serving the army. I barely remember what it was like. It was such a long time ago. If you don’t mind me asking, what was she like, this girl that you loved?
 His mind wanders back too
 Klaus: She loved people, she didn’t believe in a divided society with powerful people on the top. Corruption, lies, surveillance, that’s what people do. Do you still believe coffee should be allowed?
 You struggle internally. You’ve been told throughout your entire life that coffee is something to be avoided. Your family never discusses it.
@@ -83,7 +83,7 @@ Barista: What do you think of coffee then? Since you’re here?
 You take a sip, the coldness of the liquid seeps into your bones. You feel a chill. There’s a sharpness that comes with the bitter notes of chocolate. It tasted sour. It tasted weird at first, you couldn't believe why people would want to drink this everyday.
 A sense of dizziness came to you after the first sip, it was too overwhelming.
 Thinking of his question, you want to tell him how you feel about the coffee you just drank.
-You place you glass back down with a slight thud, He glances at you, and patiently waits for your answer.
+You place your glass back down with a slight thud, He glances at you, and patiently waits for your answer.
 - Stay curious
 	set {coffee} += 1.0
 	You explain why you’re here, you feel like you trust him.
@@ -181,7 +181,7 @@ The door slams behind you.
 [signal arg_type="dict" arg="{"scene":"bg_opening"}"]
 [background arg="res://assets/art/alley_blank.PNG" fade="4.0" wait="true"]
 # you leave the place and the door shuts behind you
-You look back and all you see if a brick wall where the door to the Kafe used to be.
+You look back and all you see is a brick wall where the door to the Kafe used to be.
 You: Oh its gone
 You: I wonder if he'll ask me to gather intel?
 set {ending} = 1.0
